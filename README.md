@@ -45,8 +45,6 @@ Run migration
 rails db:migrate
 ```
 
-## 2. Coding
-
 **Authentication**
 
 Install devise
@@ -66,6 +64,8 @@ Install Devise
 ```bash
 rails generate devise:install
 ```
+
+## 2. Coding
 
 **Make sign_in API return token rather than redirect page**
 
