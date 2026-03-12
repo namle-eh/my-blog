@@ -1,0 +1,204 @@
+{
+  "info": {
+    "_postman_id": "64c27064-87e1-4ccb-86c1-0e3ead7a48f5",
+    "name": "Blog app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53044180",
+    "_collection_link": "https://go.postman.co/collection/53044180-64c27064-87e1-4ccb-86c1-0e3ead7a48f5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "create user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user\": {\n        \"email\": \"user@example.com\",\n        \"password\": \"password123\",\n        \"password_confirmation\": \"password123\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:3000/api/users \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user\": {\"email\": \"user@example.com\", \"password\": \"password123\", \"password_confirmation\": \"password123\", \"full_name\": \"John Doe\"}}'\n"
+      },
+      "response": []
+    },
+    {
+      "name": "sign in",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"user\": {\n        \"email\": \"user@example.com\",\n        \"password\": \"password123\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/users/sign_in",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "users",
+            "sign_in"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:3000/api/users/sign_in \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"user\": {\"email\": \"user@example.com\", \"password\": \"password123\"}}'\n"
+      },
+      "response": []
+    },
+    {
+      "name": "create blog",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "5a0a1b952967259ec69c2c154073a17cb12ff767",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzczMjc1Njc2LCJleHAiOjE3NzMzNjIwNzYsImp0aSI6ImZjNDY2ZjIwLWQzYTMtNGQ3OC1iMWYyLTU3ZWJmOTFmMWE5MSJ9.PuRQ7w8gPMzgjvA57IjWIvH-tlXky3iU-JhRUEVM2j0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"blog\": {\"title\": \"My First Blog\", \"content\": \"This is the content of my blog post.\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/blogs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "blogs"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:3000/api/blogs \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer YOUR_TOKEN_HERE\" \\\n  -d '{\"blog\": {\"title\": \"My First Blog\", \"content\": \"This is the content of my blog post.\"}}'\n"
+      },
+      "response": []
+    },
+    {
+      "name": "get all blogs",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "5a0a1b952967259ec69c2c154073a17cb12ff767",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzczMjc1Njc2LCJleHAiOjE3NzMzNjIwNzYsImp0aSI6ImZjNDY2ZjIwLWQzYTMtNGQ3OC1iMWYyLTU3ZWJmOTFmMWE5MSJ9.PuRQ7w8gPMzgjvA57IjWIvH-tlXky3iU-JhRUEVM2j0",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/blogs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "blogs"
+          ]
+        },
+        "description": "Generated from cURL: curl http://localhost:3000/api/blogs\n"
+      },
+      "response": []
+    },
+    {
+      "name": "add comment to blog",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIyIiwic2NwIjoidXNlciIsImF1ZCI6bnVsbCwiaWF0IjoxNzczMjc1Njc2LCJleHAiOjE3NzMzNjIwNzYsImp0aSI6ImZjNDY2ZjIwLWQzYTMtNGQ3OC1iMWYyLTU3ZWJmOTFmMWE5MSJ9.PuRQ7w8gPMzgjvA57IjWIvH-tlXky3iU-JhRUEVM2j0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"comment\": {\"content\": \"Great post!\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/blogs/1/comments",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "blogs",
+            "1",
+            "comments"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://localhost:3000/blogs/<blog_id>/comments \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer <your_token>\" \\\n  -d '{\"comment\": {\"content\": \"Great post!\"}}'\n"
+      },
+      "response": []
+    }
+  ]
+}
